@@ -1,0 +1,47 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Listing {
+  id                     Int      @id @default(autoincrement())
+  name                   String
+  slug                   String   @unique
+  category               String
+  description            String
+  lat                    Float
+  lng                    Float
+  priceRange             String?
+  lastUpdated            DateTime @updatedAt
+  whatsappNumber         String
+  photos                 Photo[]
+  amenities              String
+  tags                   String
+  distanceMinutesFromCenter Float
+  verified               Boolean  @default(false)
+  gpxUrl                 String?
+  reviews                Review[]
+}
+
+model Photo {
+  id        Int     @id @default(autoincrement())
+  url       String
+  listingId Int
+  listing   Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+}
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  rating    Int
+  comment   String
+  listingId Int
+  listing   Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
