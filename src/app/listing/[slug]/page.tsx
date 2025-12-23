@@ -94,16 +94,14 @@ export default async function ListingPage({ params }: PageProps) {
           {/* WhatsApp CTA */}
           <div className="bg-green-50 p-6 rounded-lg mb-6">
             <h3 className="text-xl font-semibold mb-4">Contact</h3>
-            <a
-              href={`whatsapp://send?phone=${listing.whatsappNumber}`}
-              onClick={(e) => {
-                e.preventDefault()
-                window.open(`https://wa.me/${listing.whatsappNumber.replace('+', '')}`, '_blank')
-              }}
-              className="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 inline-block"
-            >
-              Message on WhatsApp
-            </a>
+          <a
+            href={`https://wa.me/${listing.whatsappNumber.replace('+', '')}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 inline-block"
+          >
+            Message on WhatsApp
+          </a>
           </div>
 
           {/* Reviews */}

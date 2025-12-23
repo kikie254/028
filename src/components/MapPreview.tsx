@@ -1,32 +1,21 @@
 'use client'
 
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet'
-import 'leaflet/dist/leaflet.css'
+import dynamic from 'next/dynamic'
+
+// Dynamically import the Map component to disable SSR
+const Map = dynamic(() => import('./Map'), { ssr: false })
 
 const MapPreview = () => {
-  // Iten coordinates approximately
-  const center: [number, number] = [0.17, 35.87]
-
   const markers = [
-    { position: [0.17, 35.87] as [number, number], name: 'Iten Town Center' },
-    { position: [0.18, 35.88] as [number, number], name: 'Restaurant 1' },
-    { position: [0.16, 35.86] as [number, number], name: 'Hike Trail' },
-    { position: [0.19, 35.89] as [number, number], name: 'Hotel' },
-    { position: [0.15, 35.85] as [number, number], name: 'Sport Center' },
+    { position: [0.6716, 35.5086] as [number, number], popup: 'Iten, Kenya' },
   ]
 
   return (
-    <MapContainer center={center} zoom={13} style={{ height: '100%', width: '100%' }}>
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-      />
-      {markers.map((marker, index) => (
-        <Marker key={index} position={marker.position}>
-          <Popup>{marker.name}</Popup>
-        </Marker>
-      ))}
-    </MapContainer>
+    <Map
+      center={[0.6716, 35.5086]}
+      zoom={13}
+      markers={markers}
+    />
   )
 }
 
